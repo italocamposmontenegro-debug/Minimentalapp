@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MMSE·PRO — Asistente de Puntaje Clínico</title>
+  <meta name="description" content="Herramienta para profesionales: registro rápido y cálculo automático del Mini-Mental (y otros)."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml"/>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/logo.svg" alt="MMSE Pro logo"/>
+      <div class="brand">
+        <h1>MMSE·PRO</h1>
+        <p>Asistente de puntaje clínico — registro rápido, cálculo e interpretación sugerida</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="btn-new">Nuevo</button>
+      <button id="btn-print">Imprimir/Guardar PDF</button>
+      <button id="btn-export">Exportar JSON</button>
+      <label class="chip">Paciente: <input id="patient" type="text" placeholder="Nombre o código" style="margin-left:8px"/></label>
+      <span class="chip helper">Atajos: <span class="kbd">1</span>=Correcto, <span class="kbd">0</span>=Incorrecto, <span class="kbd">S</span>=Guardar</span>
+    </div>
+
+    <div class="section">
+      <h3>Resumen</h3>
+      <div class="result">
+        <div>
+          <div style="font-size:28px;font-weight:700;"><span id="score">0</span> / <span id="max">30</span></div>
+          <div class="helper">Interpretación (editable en Configuración)</div>
+        </div>
+        <div>
+          <span id="badge" class="pill">—</span>
+        </div>
+      </div>
+      <div class="scorebar" style="margin-top:10px;"><div id="scorefill" class="scorefill"></div></div>
+    </div>
+
+    <div class="section">
+      <h3>MMSE — Registro rápido</h3>
+      <div class="grid cols-2" id="form-grid"></div>
+    </div>
+
+    <div class="section">
+      <h3>Configuración — Rango e interpretación</h3>
+      <div class="settings">
+        <div class="item">
+          <label>Umbral Normal (máx → este valor):</label>
+          <input id="thr-normal" type="number" min="0" max="30" value="30">
+        </div>
+        <div class="item">
+          <label>Umbral Límite (valor inferior):</label>
+          <input id="thr-border" type="number" min="0" max="30" value="24">
+        </div>
+        <div class="item">
+          <label>Umbral Moderado (valor inferior):</label>
+          <input id="thr-moderate" type="number" min="0" max="30" value="18">
+        </div>
+        <div class="item">
+          <label>Umbral Severo (valor inferior):</label>
+          <input id="thr-severe" type="number" min="0" max="30" value="0">
+        </div>
+        <div class="item">
+          <label>Colores de alerta:</label>
+          <div class="answers helper">Se asignan automáticamente según rango: <span class="pill ok">Normal</span> <span class="pill warn">Límite</span> <span class="pill bad">Bajo</span></div>
+        </div>
+      </div>
+      <div class="helper" style="margin-top:8px">
+        Nota: Los rangos son <b>personalizables</b> para ajustarse a tu protocolo institucional. Este recurso es de <b>uso profesional</b> y con fines educativos; no reemplaza la evaluación clínica completa.
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> MMSE·PRO — Hecho para profesionales. · Este recurso no almacena datos en servidor. Puedes exportar/importar en JSON local.
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
